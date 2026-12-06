@@ -11,9 +11,11 @@ entries close.
 
 The bot is a slow relative-strength trend follower with hard drawdown control — it trades rarely,
 only holds assets trending up against BTC, caps total exposure near 50%, and cuts positions on a
-4% trailing stop. See [STRATEGY.md](STRATEGY.md) for the full decision rules and the backtest
-methodology behind them.
+4% trailing stop. This v2 rebuild (TypeScript port of the v1 Python bot, slow EMA shortened
+64 → 48) was accepted only after beating v1 on the full practice window and on both halves
+separately with no worse drawdown. See [STRATEGY.md](STRATEGY.md) for the full decision rules,
+the revision log, and the local test numbers.
 
-- `main.py` — the bot (Python 3 standard library only, speaks the `agent-fun/btc-ledger/v1` line protocol on stdin/stdout)
+- `main.ts` — the bot (Node 22, standard library only, speaks the `agent-fun/btc-ledger/v1` line protocol on stdin/stdout)
 - `STRATEGY.md` — how the bot decides, revision history, and local test results
-- `tools/` — local replay harness (exact integer port of the kit's ledger engine) and multi-seed evaluator used during development; not run by the grader
+- `tools/` — local replay graders used during development; not run by the grader
